@@ -1,0 +1,5 @@
+# Minimal Supabase CLI config. Run `supabase init` if you want the full default file.
+project_id = "kybernetes"
+
+[functions.bdm]
+verify_jwt = false  # the function checks the user's JWT itself so pg_cron can call it with the cron secret
