@@ -1,6 +1,6 @@
 -- One-time starter streams for the signed-in user. Safe to call twice: skips names that already exist.
 create function seed_my_streams() returns int
-language plpgsql security invoker as $$
+language plpgsql security invoker set search_path = public as $$
 declare n int;
 begin
   insert into streams (name, type)
@@ -22,4 +22,5 @@ begin
   return n;
 end $$;
 
+revoke execute on function seed_my_streams() from public, anon;
 grant execute on function seed_my_streams() to authenticated;

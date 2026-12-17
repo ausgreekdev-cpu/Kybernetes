@@ -79,7 +79,7 @@ create table settings (
 -- A new entry touches its stream (resets the quiet timer) and its person (last contact).
 -- Filing an inbox entry later (update of stream_id/person_id) also counts.
 create function touch_from_entry() returns trigger
-language plpgsql security invoker as $$
+language plpgsql security invoker set search_path = public as $$
 begin
   if new.stream_id is not null and (tg_op = 'INSERT' or new.stream_id is distinct from old.stream_id) then
     update streams set last_touched_at = now() where id = new.stream_id;
